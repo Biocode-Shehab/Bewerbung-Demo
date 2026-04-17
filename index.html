@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Pharmazie × Informatik – Demo</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 60px auto;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        color: #94a3b8;
+        margin-bottom: 40px;
+    }
+
+    .card {
+        background: #1e293b;
+        padding: 25px;
+        border-radius: 12px;
+        margin-top: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    select {
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        margin-top: 10px;
+        font-size: 16px;
+    }
+
+    ul {
+        text-align: left;
+        margin-top: 20px;
+    }
+
+    li {
+        margin-bottom: 10px;
+    }
+
+    .footer {
+        margin-top: 40px;
+        font-size: 0.9em;
+        color: #64748b;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Pharmazie × Informatik</h1>
+    <div class="subtitle">
+        Mini-Demo: TCM-Interaktionen (vereinfachtes Beispiel)
+    </div>
+
+    <div class="card">
+        <h2>Wähle eine Pflanze</h2>
+
+        <select onchange="showInteraction(this.value)">
+            <option value="">-- auswählen --</option>
+            <option value="ginseng">Ginseng</option>
+            <option value="ginkgo">Ginkgo</option>
+        </select>
+
+        <ul id="output"></ul>
+    </div>
+
+    <div class="footer">
+        Diese Demo dient ausschließlich zur Veranschaulichung und stellt keine vollständige medizinische Datenbank dar.
+    </div>
+</div>
+
+<script>
+const interactions = {
+    ginseng: [
+        "Kann Blutzucker senken (Vorsicht bei Antidiabetika)",
+        "Mögliche Beeinflussung von Antikoagulantien",
+        "Kann stimulierend wirken (Interaktion mit Koffein)"
+    ],
+    ginkgo: [
+        "Erhöht Blutungsrisiko bei Antikoagulantien",
+        "Mögliche Interaktion mit SSRI",
+        "Kann Einfluss auf Thrombozytenaggregation haben"
+    ]
+};
+
+function showInteraction(plant) {
+    const output = document.getElementById("output");
+    output.innerHTML = "";
+
+    if (!plant) return;
+
+    interactions[plant].forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = "⚠️ " + item;
+        output.appendChild(li);
+    });
+}
+</script>
+
+</body>
+</html>
